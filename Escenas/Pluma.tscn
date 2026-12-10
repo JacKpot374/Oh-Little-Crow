@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c27y5bns3fj3a"]
 
 [ext_resource type="Texture2D" uid="uid://cr0gf2rdgluro" path="res://Sprite/Objeto/pluma.png" id="1_jh5vo"]
-[ext_resource type="Script" uid="uid://bbvq7allc1kse" path="res://Escenas/pluma.gd" id="1_ly4yk"]
+[ext_resource type="Script" uid="uid://bbvq7allc1kse" path="res://Codigo/pluma.gd" id="1_ly4yk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ly4yk"]
 radius = 8.51996

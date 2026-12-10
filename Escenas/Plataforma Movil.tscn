@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://whinim2h8858"]
 
-[ext_resource type="Script" uid="uid://cq80j7yntjpyo" path="res://Escenas/plataforma_movil.gd" id="1_mg2cu"]
+[ext_resource type="Script" uid="uid://cq80j7yntjpyo" path="res://Codigo/plataforma_movil.gd" id="1_mg2cu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lkwax"]
 size = Vector2(307.5, 32)

@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://dbkbxcvukqtaj"]
+[gd_scene load_steps=5 format=3 uid="uid://dbkbxcvukqtaj"]
 
-[ext_resource type="Script" uid="uid://bkjq30556c7ie" path="res://Escenas/menu.gd" id="1_xe2ru"]
+[ext_resource type="Script" uid="uid://bkjq30556c7ie" path="res://Codigo/menu.gd" id="1_xe2ru"]
+[ext_resource type="AudioStream" uid="uid://dpphtkf1gi2n7" path="res://Musica/MENU.mp3" id="2_xhjix"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjvwd"]
 bg_color = Color(1, 0.862745, 0.603922, 1)
@@ -78,6 +79,10 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "SALIR
 "
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_xhjix")
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
