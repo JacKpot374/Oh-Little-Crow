@@ -1,0 +1,79 @@
+[gd_scene load_steps=8 format=3 uid="uid://dvggg7hh6jmm6"]
+
+[ext_resource type="PackedScene" uid="uid://ct3go5six6yby" path="res://Escenas/Fondo.tscn" id="1_51ray"]
+[ext_resource type="Script" uid="uid://b4e015i0v4x0k" path="res://Escenas/escoger_nivel.gd" id="1_mrmgk"]
+[ext_resource type="Texture2D" uid="uid://bq8ruq4xv1cgs" path="res://Sprite/Objeto/informacion.png" id="2_n4c38"]
+[ext_resource type="Texture2D" uid="uid://dkcfgq32v2bij" path="res://Sprite/Objeto/Boton decoracion.png" id="3_05nlb"]
+[ext_resource type="FontFile" uid="uid://lpeea2et3iu8" path="res://Letra/OGYIGO.ttf" id="4_05nlb"]
+[ext_resource type="Texture2D" uid="uid://c2vsg8ndak2od" path="res://Sprite/Objeto/flecha.png" id="5_ls5tw"]
+[ext_resource type="Texture2D" uid="uid://c052uxvf8qyo" path="res://Sprite/Objeto/flecha retroceso.png" id="7_tdo1x"]
+
+[node name="EscogerNivel" type="Node2D"]
+script = ExtResource("1_mrmgk")
+
+[node name="Fondo" parent="." instance=ExtResource("1_51ray")]
+position = Vector2(1, -26)
+velocidad_fondo3 = 5.0
+velocidad_fondo2 = 5.0
+velocidad_fondo1 = 5.0
+
+[node name="Informacion" type="Sprite2D" parent="."]
+position = Vector2(575, 437.75)
+scale = Vector2(3.30833, 2.0025)
+texture = ExtResource("2_n4c38")
+
+[node name="BotonDecoracion" type="Sprite2D" parent="."]
+position = Vector2(583, 128)
+scale = Vector2(5.4375, 4)
+texture = ExtResource("3_05nlb")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 320.0
+offset_top = 106.0
+offset_right = 868.0
+offset_bottom = 177.0
+theme_override_fonts/font = ExtResource("4_05nlb")
+theme_override_font_sizes/font_size = 70
+text = "ESCOGE UN NIVEL"
+
+[node name="Flecha" type="Sprite2D" parent="."]
+position = Vector2(132, 137)
+rotation = -1.5708
+scale = Vector2(4, 4)
+texture = ExtResource("5_ls5tw")
+
+[node name="Flecha2" type="Sprite2D" parent="."]
+position = Vector2(1045, 137)
+rotation = 1.5708
+scale = Vector2(4, 4)
+texture = ExtResource("5_ls5tw")
+
+[node name="FlechaRetroceso" type="Sprite2D" parent="."]
+position = Vector2(52.5759, 48.4554)
+rotation = -1.5708
+scale = Vector2(1.42048, 1.51325)
+texture = ExtResource("7_tdo1x")
+metadata/_edit_group_ = true
+
+[node name="retroceso" type="Button" parent="FlechaRetroceso"]
+offset_left = -25.0
+offset_top = -23.0
+offset_right = 23.0
+offset_bottom = 26.0
+
+[node name="BotonJugar" type="Sprite2D" parent="."]
+position = Vector2(864, 517.5)
+scale = Vector2(1.875, 2.15)
+texture = ExtResource("3_05nlb")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 748.0
+offset_top = 492.0
+offset_right = 983.0
+offset_bottom = 553.0
+theme_override_fonts/font = ExtResource("4_05nlb")
+theme_override_font_sizes/font_size = 35
+text = "JUGAR"
+
+[connection signal="pressed" from="FlechaRetroceso/retroceso" to="." method="_on_retroceso_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

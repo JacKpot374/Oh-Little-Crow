@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://dbkbxcvukqtaj"]
+[gd_scene load_steps=7 format=3 uid="uid://dbkbxcvukqtaj"]
 
 [ext_resource type="Script" uid="uid://bkjq30556c7ie" path="res://Codigo/menu.gd" id="1_xe2ru"]
-[ext_resource type="AudioStream" uid="uid://dpphtkf1gi2n7" path="res://Musica/MENU.mp3" id="2_xhjix"]
+[ext_resource type="PackedScene" uid="uid://ct3go5six6yby" path="res://Escenas/Fondo.tscn" id="2_o2l53"]
+[ext_resource type="FontFile" uid="uid://lpeea2et3iu8" path="res://Letra/OGYIGO.ttf" id="3_425bc"]
+[ext_resource type="Texture2D" uid="uid://dkcfgq32v2bij" path="res://Sprite/Objeto/Boton decoracion.png" id="4_425bc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjvwd"]
 bg_color = Color(1, 0.862745, 0.603922, 1)
@@ -20,14 +22,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xe2ru")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.0695246, 0.342034, 0.34861, 1)
+[node name="Fondo" parent="." instance=ExtResource("2_o2l53")]
+position = Vector2(-13, -7)
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
@@ -36,53 +32,79 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -311.5
-offset_top = -212.5
-offset_right = 259.5
-offset_bottom = -116.5
+offset_left = -286.5
+offset_top = -311.5
+offset_right = 476.5
+offset_bottom = -211.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 70
+theme_override_fonts/font = ExtResource("3_425bc")
+theme_override_font_sizes/font_size = 80
 text = "OH LITTLE CROW"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 13
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -413.5
-offset_top = -30.5
-offset_right = 402.5
-offset_bottom = 298.5
+anchor_bottom = 1.0
+offset_left = -108.5
+offset_top = 210.0
+offset_right = 112.5
+offset_bottom = 210.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 90
+
+[node name="BotonDecoracion" type="Sprite2D" parent="VBoxContainer"]
+position = Vector2(117, 23)
+scale = Vector2(2.59375, 2.58333)
+texture = ExtResource("4_425bc")
+
+[node name="BotonDecoracion2" type="Sprite2D" parent="VBoxContainer"]
+position = Vector2(120, 169)
+scale = Vector2(2.59375, 2.58333)
+texture = ExtResource("4_425bc")
+
+[node name="BotonDecoracion3" type="Sprite2D" parent="VBoxContainer"]
+position = Vector2(118, 317)
+scale = Vector2(2.59375, 2.58333)
+texture = ExtResource("4_425bc")
 
 [node name="Button" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.976471, 0.941176, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.11348, 0.785148, 0.803602, 1)
+theme_override_fonts/font = ExtResource("3_425bc")
+theme_override_font_sizes/font_size = 50
 theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_vjvwd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xe2ru")
 text = "JUGAR
 "
+flat = true
 
 [node name="Button2" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0, 1)
+theme_override_colors/font_pressed_color = Color(7.02709e-06, 0.735123, 0.763679, 1)
+theme_override_fonts/font = ExtResource("3_425bc")
+theme_override_font_sizes/font_size = 50
 text = "OPCIONES
 "
+flat = true
 
 [node name="Button3" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.747161, 0.675599, 1)
+theme_override_fonts/font = ExtResource("3_425bc")
+theme_override_font_sizes/font_size = 50
 text = "SALIR
 "
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("2_xhjix")
-autoplay = true
+flat = true
 
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]

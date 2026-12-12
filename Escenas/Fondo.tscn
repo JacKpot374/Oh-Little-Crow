@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://ct3go5six6yby"]
+
+[ext_resource type="Script" uid="uid://dbav0xvt6na5v" path="res://Codigo/fondo.gd" id="1_ckj28"]
+[ext_resource type="Texture2D" uid="uid://dqwhww6kd53qj" path="res://Fondos/Fondo10.png" id="1_cunur"]
+[ext_resource type="Texture2D" uid="uid://d3b07cq2p8vb" path="res://Fondos/Fondo11.png" id="2_ckj28"]
+[ext_resource type="Texture2D" uid="uid://cmbqnmai21pgl" path="res://Fondos/Fondo12.png" id="3_eugol"]
+[ext_resource type="Texture2D" uid="uid://xkggybnbdfk0" path="res://Fondos/Fondo13.png" id="4_r65ad"]
+
+[node name="Fondo" type="Node2D"]
+script = ExtResource("1_ckj28")
+metadata/_edit_group_ = true
+
+[node name="Fondo celeste" type="Sprite2D" parent="."]
+position = Vector2(564.875, 377.25)
+scale = Vector2(4.86621, 5.45486)
+texture = ExtResource("1_cunur")
+
+[node name="Fondo3" type="Sprite2D" parent="."]
+position = Vector2(539, 264)
+scale = Vector2(5.49023, 6.77257)
+texture = ExtResource("2_ckj28")
+
+[node name="Fondo2" type="Sprite2D" parent="."]
+position = Vector2(566, 298)
+scale = Vector2(5.17383, 5.84028)
+texture = ExtResource("3_eugol")
+
+[node name="Fondo1" type="Sprite2D" parent="."]
+position = Vector2(615, 380)
+scale = Vector2(6.25, 5.20833)
+texture = ExtResource("4_r65ad")
