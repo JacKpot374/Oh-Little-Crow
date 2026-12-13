@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://o1q2duo6vfk8"]
+
+[ext_resource type="PackedScene" uid="uid://cu1h2pg0500vy" path="res://Escenas/Personaje.tscn" id="1_f0qnm"]
+[ext_resource type="PackedScene" uid="uid://dmn7ken2jado1" path="res://Escenas/CrearNiveles.tscn" id="2_pwdop"]
+[ext_resource type="PackedScene" uid="uid://c27y5bns3fj3a" path="res://Escenas/Pluma.tscn" id="3_wqto1"]
+[ext_resource type="PackedScene" uid="uid://whinim2h8858" path="res://Escenas/Plataforma Movil.tscn" id="4_72qfq"]
+[ext_resource type="PackedScene" uid="uid://bo087bsdjp463" path="res://Escenas/Objeto Daño.tscn" id="5_ibsye"]
+
+[node name="NIvel1" type="Node2D"]
+
+[node name="Personaje" parent="." node_paths=PackedStringArray("texto_vida") instance=ExtResource("1_f0qnm")]
+position = Vector2(187, 126)
+texto_vida = NodePath("../CanvasLayer/Label")
+
+[node name="Piso" parent="." instance=ExtResource("2_pwdop")]
+position = Vector2(-15, -25)
+
+[node name="Pluma" parent="." instance=ExtResource("3_wqto1")]
+position = Vector2(617, 111)
+
+[node name="PlataformaMovil" parent="." instance=ExtResource("4_72qfq")]
+position = Vector2(217, -43)
+
+[node name="ObjetoDaño" parent="." instance=ExtResource("5_ibsye")]
+position = Vector2(53, 305)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_right = 152.0
+offset_bottom = 75.0
